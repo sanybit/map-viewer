@@ -1,0 +1,409 @@
+/* =========================================== */
+/* 🎨 БАЗОВЫЕ СТИЛИ */
+/* =========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+:root {
+    --primary: #3498db;
+    --primary-dark: #2980b9;
+    --light: #ecf0f1;
+    --dark: #2c3e50;
+    --gray: #95a5a6;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+body {
+    background: #f8f9fa;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--dark);
+}
+
+/* =========================================== */
+/* 📱 ШАПКА */
+/* =========================================== */
+.header {
+    height: 50px;
+    background: var(--dark);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-left {
+    flex: 1;
+    min-width: 0; /* Обязательно для работы многоточия (text-overflow) во flex-контейнере */
+}
+
+.header-title {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@media (min-width: 600px) {
+    .header-title { font-size: 16px; }
+    .header-left, .header-right { gap: 15px; }
+}
+
+/* =========================================== */
+/* 🎯 КНОПКИ И МЕНЮ */
+/* =========================================== */
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.menu-toggle span {
+    width: 18px;
+    height: 2px;
+    background: white;
+    display: block;
+}
+
+.menu-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.menu-container {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    width: 250px;
+    overflow: hidden;
+    z-index: 1001;
+}
+
+.menu-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.menu-item:hover {
+    background: var(--light);
+}
+
+/* =========================================== */
+/* 🔍 ПОИСК */
+/* =========================================== */
+.search-container {
+    position: relative;
+    width: 200px;
+}
+@media (max-width: 450px) {
+    .search-container { width: 110px; }
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+}
+
+.search-results {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: white;
+    width: 250px;
+    max-height: 300px;
+    overflow-y: auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    z-index: 1001;
+}
+
+.search-result-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    color: var(--dark);
+    font-size: 13px;
+}
+
+.search-result-item:hover {
+    background: var(--light);
+}
+
+/* =========================================== */
+/* 🖼️ ХОЛСТ (НАВИГАЦИЯ) */
+/* =========================================== */
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #e9ecef;
+    cursor: grab;
+    touch-action: none; /* Отключаем дефолтные жесты браузера */
+}
+
+.canvas-container:active {
+    cursor: grabbing;
+}
+
+.canvas {
+    position: absolute;
+    transform-origin: 0 0;
+    background: white;
+    box-shadow: var(--shadow);
+    /* Размеры будут устанавливаться динамически */
+}
+
+.toggle-header-btn {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 20px;
+    background: rgba(44, 62, 80, 0.4); /* Полупрозрачный фон */
+    border: none;
+    border-radius: 0 0 8px 8px; /* Закругление только снизу */
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    backdrop-filter: blur(3px); /* Легкий эффект размытия */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.toggle-header-btn::after {
+    content: "";
+    width: 24px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+}
+
+.toggle-header-btn:hover {
+    background: rgba(44, 62, 80, 0.7);
+    height: 24px; /* Ярлычок немного выезжает при наведении */
+}
+
+.element {
+    position: absolute;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: outline 0.2s;
+}
+
+.element:hover {
+    outline: 2px solid var(--primary);
+}
+
+.element.highlight {
+    outline: 6px solid #ff0000 !important;
+    outline-offset: 4px !important;
+    z-index: 10000 !important;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.9); }
+    70% { box-shadow: 0 0 0 30px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+.element svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.element-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--dark);
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.9), 
+                 -1px -1px 0px rgba(255,255,255,0.9), 
+                 1px -1px 0px rgba(255,255,255,0.9), 
+                 -1px 1px 0px rgba(255,255,255,0.9);
+}
+
+/* =========================================== */
+/* 🪟 МОДАЛЬНЫЕ ОКНА */
+/* =========================================== */
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    background: var(--dark);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-y: auto;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.info-table th, .info-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+.info-table th {
+    background: var(--light);
+    width: 40%;
+}
+
+.elem-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+    display: inline-block;
+}
+
+.elem-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* =========================================== */
+/* 🖨️ СТИЛИ ДЛЯ ПЕЧАТИ */
+/* =========================================== */
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+    body {
+        background: white;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    /* Скрываем весь интерфейс (шапку, поиск, модалки, кнопку на весь экран) */
+    .header, .toggle-header-btn, .modal, .search-container {
+        display: none !important;
+    }
+    
+    /* Холст растягивается строго на печатный лист */
+    .canvas-container {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: white !important;
+    }
+    
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

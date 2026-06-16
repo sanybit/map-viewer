@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- Настройки viewport для корректного отображения на мобильных устройствах (без скейла UI) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Map Viewer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Шапка приложения с меню и поиском -->
+    <header class="header">
+        <div class="header-left">
+            <div class="menu-container">
+                <button id="menuBtn" class="menu-toggle" title="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div id="dropdownMenu" class="dropdown hidden">
+                    <label for="fileInput" class="menu-item">📂 Открыть</label>
+                    <input type="file" id="fileInput" multiple accept=".json" class="hidden">
+                    <div id="printBtn" class="menu-item">🖨️ Печать</div>
+                    <div id="helpBtn" class="menu-item">❓ Справка</div>
+                </div>
+            </div>
+            <div class="header-title" id="headerTitle">Просмотрщик карт</div>
+        </div>
+        
+        <div class="header-right">
+            <div class="menu-container">
+                <button id="layersBtn" class="btn" style="background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; padding: 6px 10px;" title="Отображаемые слои">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </button>
+                <div id="layersDropdown" class="dropdown hidden" style="right: 0; left: auto; width: 220px; max-height: 300px; overflow-y: auto; color: var(--dark);">
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск элементов..." class="form-control">
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основная рабочая область с холстом -->
+    <main id="canvasContainer" class="canvas-container">
+        <!-- Кнопка скрытия шапки (режим во весь экран) -->
+        <button id="toggleHeaderBtn" class="toggle-header-btn" title="Скрыть/Показать шапку"></button>
+        <div id="canvas" class="canvas"></div>
+    </main>
+
+    <!-- Информационное модальное окно элемента -->
+    <div id="infoModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="infoModalTitle">Информация об элементе</h3>
+                <button class="close-btn" id="closeInfoModal">×</button>
+            </div>
+            <div class="modal-body" id="infoModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Скрипты. Порядок подключения важен! -->
+    <script src="js/core/state.js"></script>
+    <script src="js/ui/modal.js"></script>
+    <script src="js/ui/menu.js"></script>
+    <script src="js/ui/search.js"></script>
+    <script src="js/ui/layers.js"></script>
+    <script src="js/ui/canvas.js"></script>
+    <script src="js/ui/dataManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
